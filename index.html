@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Conteúdo · Mês 1 — Trok Car Brasil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --graphite:#14171a;
+    --graphite-2:#1c2126;
+    --graphite-3:#252b31;
+    --steel:#3a434c;
+    --amber:#f5a623;
+    --amber-deep:#e8850c;
+    --teal:#2dd4bf;
+    --teal-deep:#14b8a6;
+    --alert:#ef4444;
+    --paper:#eef1f3;
+    --paper-dim:#9aa6b0;
+    --paper-mute:#6b7680;
+    --line:rgba(255,255,255,.09);
+    --line-2:rgba(255,255,255,.05);
+    --var-bg:rgba(245,166,35,.10);
+    --var-line:rgba(245,166,35,.45);
+    /* cores por pilar */
+    --p-inst:#f5a623;   /* institucional/marca — âmbar */
+    --p-prova:#2dd4bf;  /* prova de qualidade — teal */
+    --p-edu:#8b9dff;    /* educacional — azul */
+    --p-promo:#ef4444;  /* promocional — vermelho */
+    --p-cult:#c084fc;   /* cultura — roxo */
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--graphite);
+    color:var(--paper);
+    font-family:'Archivo',system-ui,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(var(--line-2) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line-2) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 85%);
+  }
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* ---------- NAV ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(20,23,26,.82);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;font-family:'Archivo Narrow';font-weight:700;letter-spacing:.02em}
+  .brand .mark{
+    width:30px;height:30px;border-radius:6px;flex:none;
+    background:conic-gradient(from 220deg,var(--amber),var(--amber-deep) 55%,var(--graphite-3) 55%);
+    position:relative;box-shadow:0 0 0 1px var(--line) inset;
+  }
+  .brand .mark::after{content:"";position:absolute;inset:7px;border-radius:50%;border:2px solid var(--graphite);border-top-color:var(--paper)}
+  .brand b{font-size:15px;text-transform:uppercase}
+  .brand span{color:var(--paper-mute);font-size:11px;text-transform:uppercase;letter-spacing:.16em;display:block;line-height:1}
+  .navlinks{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .navlinks::-webkit-scrollbar{display:none}
+  .navlinks a{
+    font-family:'JetBrains Mono';font-size:11px;color:var(--paper-dim);text-decoration:none;
+    padding:6px 10px;border-radius:6px;white-space:nowrap;transition:.2s;letter-spacing:.02em;
+  }
+  .navlinks a:hover{color:var(--paper);background:var(--graphite-3)}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:60px 0 40px;position:relative}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:'JetBrains Mono';font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--amber);margin-bottom:22px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px var(--var-bg);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .hero h1{
+    font-size:clamp(34px,6vw,62px);font-weight:900;line-height:1;letter-spacing:-.02em;
+    text-transform:uppercase;
+  }
+  .hero h1 .glow{color:var(--amber)}
+  .hero .lead{
+    max-width:680px;margin-top:22px;font-size:clamp(15px,2vw,18px);color:var(--paper-dim);font-weight:400;
+  }
+  .hero .lead b{color:var(--paper);font-weight:600}
+  .metaline{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .chip{
+    font-family:'JetBrains Mono';font-size:11px;letter-spacing:.04em;
+    border:1px solid var(--line);border-radius:100px;padding:7px 14px;color:var(--paper-dim);
+    background:var(--graphite-2);
+  }
+  .chip b{color:var(--teal);font-weight:700}
+
+  /* ---------- PAINEL DE VOLUME ---------- */
+  .volume{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0}
+  @media(max-width:760px){.volume{grid-template-columns:repeat(2,1fr)}}
+  .vbox{background:var(--graphite-2);border:1px solid var(--line);border-radius:11px;padding:18px 20px;position:relative;overflow:hidden}
+  .vbox .num{font-size:38px;font-weight:900;letter-spacing:-.02em;line-height:1}
+  .vbox .lbl{font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--paper-mute);margin-top:6px}
+  .vbox .sub{font-size:12px;color:var(--paper-dim);margin-top:8px}
+  .vbox.a .num{color:var(--amber)} .vbox.t .num{color:var(--teal)}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:48px 0;border-top:1px solid var(--line);position:relative}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+  .sec-num{
+    font-family:'JetBrains Mono';font-size:13px;color:var(--amber);font-weight:700;
+    border:1px solid var(--var-line);border-radius:6px;padding:3px 9px;flex:none;background:var(--var-bg);
+  }
+  .sec-kicker{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--paper-mute)}
+  h2{font-size:clamp(24px,4vw,36px);font-weight:800;letter-spacing:-.015em;line-height:1.05;text-transform:uppercase;margin:6px 0 20px}
+  h3{font-size:19px;font-weight:700;margin:28px 0 12px;letter-spacing:-.01em}
+  p{color:var(--paper-dim);margin-bottom:14px;max-width:820px}
+  p b{color:var(--paper);font-weight:600}
+  .accent{color:var(--amber);font-weight:600}
+  .accent-t{color:var(--teal);font-weight:600}
+
+  /* legenda de pilares */
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 30px;font-family:'JetBrains Mono';font-size:11.5px;color:var(--paper-dim)}
+  .legend .lg{display:flex;align-items:center;gap:7px}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;flex:none}
+  .li-inst{background:var(--p-inst)} .li-prova{background:var(--p-prova)}
+  .li-edu{background:var(--p-edu)} .li-promo{background:var(--p-promo)} .li-cult{background:var(--p-cult)}
+
+  /* ---------- CALENDÁRIO SEMANAL ---------- */
+  .week{margin:30px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--graphite-2)}
+  .whead{display:flex;align-items:center;gap:14px;padding:16px 22px;background:var(--graphite-3);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .whead .wtag{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);border:1px solid var(--var-line);background:var(--var-bg);border-radius:6px;padding:4px 11px;font-weight:700}
+  .whead .wt{font-weight:800;font-size:17px;text-transform:uppercase;letter-spacing:.01em}
+  .whead .wsub{color:var(--paper-mute);font-size:13px;font-style:italic;margin-left:auto}
+  @media(max-width:640px){.whead .wsub{margin-left:0;width:100%}}
+
+  .days{display:grid;grid-template-columns:repeat(7,1fr)}
+  @media(max-width:900px){.days{grid-template-columns:1fr}}
+  .day{border-right:1px solid var(--line-2);min-height:160px;padding:12px 12px 16px;display:flex;flex-direction:column;gap:8px}
+  .day:last-child{border-right:none}
+  @media(max-width:900px){.day{border-right:none;border-bottom:1px solid var(--line-2);flex-direction:row;flex-wrap:wrap;min-height:0}.day:last-child{border-bottom:none}}
+  .dname{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--paper-mute);padding-bottom:6px;border-bottom:1px solid var(--line-2);width:100%}
+  .dname.wknd{color:var(--steel)}
+
+  .post{
+    border-radius:8px;padding:9px 10px;font-size:12px;line-height:1.4;
+    background:var(--graphite-3);border:1px solid var(--line);border-left-width:3px;
+    position:relative;transition:.2s;
+  }
+  .post:hover{transform:translateY(-2px);border-color:var(--steel)}
+  .post .fmt{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--paper-mute);display:flex;align-items:center;gap:5px;margin-bottom:3px}
+  .post .fmt .vico{color:var(--teal);font-weight:700}
+  .post .ttl{color:var(--paper);font-weight:600;font-size:12px}
+  @media(max-width:900px){.post{flex:1;min-width:200px}}
+
+  /* pilares nas bordas */
+  .post.inst{border-left-color:var(--p-inst)}
+  .post.prova{border-left-color:var(--p-prova)}
+  .post.edu{border-left-color:var(--p-edu)}
+  .post.promo{border-left-color:var(--p-promo)}
+  .post.cult{border-left-color:var(--p-cult)}
+  /* vídeo = fundo levemente destacado */
+  .post.video{background:linear-gradient(135deg,rgba(45,212,191,.10),var(--graphite-3))}
+  .post.empty{background:transparent;border:1px dashed var(--line-2);color:var(--paper-mute);text-align:center;font-family:'JetBrains Mono';font-size:10px;padding:14px 8px}
+
+  .wfoot{display:flex;gap:18px;flex-wrap:wrap;padding:12px 22px;border-top:1px solid var(--line);background:rgba(0,0,0,.15);font-family:'JetBrains Mono';font-size:11px;color:var(--paper-mute)}
+  .wfoot b{color:var(--paper-dim);font-weight:500}
+  .wfoot .vd{color:var(--teal);font-weight:700}
+
+  /* ---------- TABELA DE VÍDEOS ---------- */
+  .tbl{width:100%;border-collapse:collapse;margin:22px 0;font-size:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .tbl th{background:var(--graphite-3);text-align:left;padding:12px 14px;font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--paper-dim);font-weight:600;border-bottom:1px solid var(--line)}
+  .tbl td{padding:12px 14px;border-bottom:1px solid var(--line-2);color:var(--paper-dim);vertical-align:top}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl td b{color:var(--paper)}
+  .tbl .np{font-family:'JetBrains Mono';color:var(--amber);font-weight:700;white-space:nowrap}
+  .tag-p{display:inline-block;font-family:'JetBrains Mono';font-size:10px;padding:2px 8px;border-radius:5px;letter-spacing:.04em;white-space:nowrap}
+  .tag-inst{background:rgba(245,166,35,.14);color:var(--p-inst)}
+  .tag-prova{background:rgba(45,212,191,.14);color:var(--p-prova)}
+  .tag-edu{background:rgba(139,157,255,.14);color:var(--p-edu)}
+  .tag-promo{background:rgba(239,68,68,.14);color:var(--p-promo)}
+  .tag-cult{background:rgba(192,132,252,.14);color:var(--p-cult)}
+
+  /* growth box */
+  .growth{
+    background:linear-gradient(135deg,rgba(45,212,191,.08),rgba(20,23,26,.4));
+    border:1px solid rgba(45,212,191,.28);border-radius:12px;padding:22px 24px;margin:24px 0;max-width:900px;position:relative;
+  }
+  .growth .gl{display:flex;align-items:center;gap:9px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:10px;font-weight:700}
+  .growth .gl::before{content:"↗";font-size:15px}
+  .growth p{margin:0;color:var(--paper-dim)}
+  .growth p b{color:var(--paper)}
+
+  .diag{
+    display:flex;gap:14px;align-items:flex-start;
+    background:linear-gradient(180deg,var(--graphite-2),var(--graphite));
+    border:1px solid var(--line);border-left:3px solid var(--amber);
+    border-radius:10px;padding:18px 22px;margin:22px 0;max-width:900px;
+  }
+  .diag .ic{font-family:'JetBrains Mono';color:var(--amber);font-weight:700;font-size:12px;letter-spacing:.1em;flex:none;padding-top:2px}
+  .diag p{margin:0}
+
+  /* footer */
+/* método box */
+  .method{background:linear-gradient(135deg,rgba(245,166,35,.06),rgba(20,23,26,.4));border:1px solid var(--var-line);border-radius:12px;padding:22px 24px;margin:30px 0;max-width:900px}
+  .method .ml{display:flex;align-items:center;gap:9px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:12px;font-weight:700}
+  .method .ml::before{content:"✎";font-size:15px}
+  .method p{color:var(--paper-dim);margin:0 0 8px;max-width:none}
+  .method p b{color:var(--paper)}
+  .method .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .method .tags span{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.04em;color:var(--paper-dim);background:var(--graphite-3);border:1px solid var(--line);border-radius:5px;padding:3px 9px}
+
+  /* SECTIONS */
+  section{padding:48px 0;border-top:1px solid var(--line);position:relative}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+  .sec-num{font-family:'JetBrains Mono';font-size:13px;color:var(--amber);font-weight:700;border:1px solid var(--var-line);border-radius:6px;padding:3px 9px;flex:none;background:var(--var-bg)}
+  .sec-kicker{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--paper-mute)}
+  h2{font-size:clamp(24px,4vw,36px);font-weight:800;letter-spacing:-.015em;line-height:1.05;text-transform:uppercase;margin:6px 0 20px}
+  p{color:var(--paper-dim);margin-bottom:14px;max-width:820px}
+  p b{color:var(--paper);font-weight:600}
+
+  /* CARD DE PEÇA (vídeo/card) */
+  .piece{background:var(--graphite-2);border:1px solid var(--line);border-radius:13px;padding:0;margin:22px 0;overflow:hidden}
+  .piece .ph{display:flex;align-items:center;gap:14px;padding:16px 22px;background:var(--graphite-3);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .piece .pid{font-family:'JetBrains Mono';font-size:12px;font-weight:700;color:var(--amber);border:1px solid var(--var-line);background:var(--var-bg);border-radius:6px;padding:4px 10px;flex:none}
+  .piece.v .pid{color:var(--teal);border-color:rgba(45,212,191,.4);background:rgba(45,212,191,.1)}
+  .piece .pt{font-weight:800;font-size:17px;letter-spacing:-.01em}
+  .piece .pmeta{margin-left:auto;font-family:'JetBrains Mono';font-size:10.5px;color:var(--paper-mute);letter-spacing:.06em;text-transform:uppercase;text-align:right}
+  @media(max-width:640px){.piece .pmeta{margin-left:0;width:100%;text-align:left}}
+  .piece .pbody{padding:20px 22px 24px}
+
+  /* linhas de copy nomeadas */
+  .field{margin-bottom:16px}
+  .field:last-child{margin-bottom:0}
+  .field .fl{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:5px;display:flex;align-items:center;gap:7px}
+  .field.cta .fl{color:var(--teal)}
+  .field .fv{color:var(--paper);font-size:15px}
+  .field .fv.big{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+  .field .fv.copy{color:var(--paper-dim);white-space:pre-line;font-size:14.5px}
+  .field .fv.copy b{color:var(--paper)}
+  .field .fv.ctav{color:var(--teal);font-weight:700;font-size:16px}
+
+  /* roteiro: linha do tempo de cenas */
+  .scenes{margin-top:6px;border-left:2px solid var(--line);padding-left:0}
+  .scene{position:relative;padding:0 0 16px 20px;margin-left:8px}
+  .scene::before{content:"";position:absolute;left:-7px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--graphite);border:2px solid var(--teal)}
+  .scene:last-child{padding-bottom:0}
+  .scene .st{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--paper-mute);margin-bottom:3px}
+  .scene .sv{color:var(--paper-dim);font-size:14.5px}
+  .scene .sv b{color:var(--paper)}
+  .scene .sv em{color:var(--teal);font-style:normal;font-weight:600}
+
+  .legenda{font-family:'JetBrains Mono';font-size:11px;color:var(--paper-mute);margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+  .legenda b{color:var(--paper-dim)}
+
+  .growth{background:linear-gradient(135deg,rgba(45,212,191,.08),rgba(20,23,26,.4));border:1px solid rgba(45,212,191,.28);border-radius:12px;padding:22px 24px;margin:24px 0;max-width:900px}
+  .growth .gl{display:flex;align-items:center;gap:9px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:10px;font-weight:700}
+  .growth .gl::before{content:"↗";font-size:15px}
+  .growth p{margin:0;color:var(--paper-dim)}
+  .growth p b{color:var(--paper)}
+
+  
+    footer{padding:46px 0 64px;border-top:1px solid var(--line);text-align:center}
+  footer .fm{font-family:'JetBrains Mono';font-size:11px;color:var(--paper-mute);letter-spacing:.1em;text-transform:uppercase}
+  footer .fbrand{font-weight:900;font-size:22px;text-transform:uppercase;letter-spacing:.02em;margin:14px 0 6px}
+  footer .fbrand span{color:var(--amber)}
+
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark"></div>
+      <div><b>Trok Car Brasil</b><span>Plano de Conteúdo · Othon</span></div>
+    </div>
+    <nav class="navlinks">
+      <a href="#s1">Calendário</a>
+      <a href="#metodo">Método</a>
+      <a href="#videos">Roteiros</a>
+      <a href="#cards">Cards</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Plano de conteúdo · Mês 1 · Fundação</span>
+    <h1>Plano de conteúdo<br><span class="glow">a nova fase começa</span></h1>
+    <p class="lead">Grade do primeiro mês da nova Trok. O peso está em <b>institucional e prova de qualidade</b> — é hora de plantar o sinal de que <b>algo mudou aqui</b> e instalar a percepção premium, antes de qualquer venda. Este documento reúne o <b>calendário editorial</b> e, na sequência, os <b>roteiros de vídeo e a copy pronta dos cards</b>.</p>
+    <div class="metaline">
+      <span class="chip">Porta-voz · <b>Rafael</b></span>
+      <span class="chip">Praça · <b>Três Lagoas / MS</b></span>
+      <span class="chip">Canais · <b>Instagram + Facebook</b></span>
+      <span class="chip">Foco · <b>Reposicionamento premium</b></span>
+    </div>
+
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="legend">
+    <span class="lg"><i class="li-inst"></i>Institucional / marca</span>
+    <span class="lg"><i class="li-prova"></i>Prova de qualidade</span>
+    <span class="lg"><i class="li-edu"></i>Educacional</span>
+    <span class="lg"><i class="li-cult"></i>Cultura / equipe</span>
+    <span class="lg"><i class="li-promo"></i>Promocional</span>
+  </div>
+</div>
+
+<!-- ================= SEMANA 1 ================= -->
+<section id="s1">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">S1</span><span class="sec-kicker">Semana 1 · Abertura</span></div>
+    <h2>"A Trok mudou"</h2>
+    <p>A semana de anúncio. Tudo converge para oficializar a nova fase: o vídeo-manifesto abre, o card confirma no feed e o carrossel explica o que muda e o que permanece. <b>Grave os 3 vídeos-âncora antes de segunda.</b></p>
+
+    <div class="week">
+      <div class="whead">
+        <span class="wtag">Semana 1</span>
+        <span class="wt">Anúncio da nova fase</span>
+        <span class="wsub">3 vídeos-âncora gravados na 1ª diária</span>
+      </div>
+      <div class="days">
+        <div class="day">
+          <div class="dname">Seg</div>
+          <div class="post inst video">
+            <div class="fmt"><span class="vico">▶ VÍDEO</span> · reels · feed</div>
+            <div class="ttl">V1 · Manifesto da nova fase — Rafael abre a mudança</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname">Ter</div>
+          <div class="post inst">
+            <div class="fmt">card estático · feed</div>
+            <div class="ttl">"A Trok mudou" — post que oficializa a nova fase</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname">Qua</div>
+          <div class="post prova video">
+            <div class="fmt"><span class="vico">▶ VÍDEO</span> · reels · feed</div>
+            <div class="ttl">V2 · "O que ninguém mostra" — tour pelo ambiente limpo</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname">Qui</div>
+          <div class="post inst">
+            <div class="fmt">carrossel · feed</div>
+            <div class="ttl">"O que muda / o que continua" — reposicionar sem apagar 33 anos</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname">Sex</div>
+          <div class="post prova video">
+            <div class="fmt"><span class="vico">▶ VÍDEO</span> · reels · feed</div>
+            <div class="ttl">V3 · A entrega como embalagem — ritual de entrega premium</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname">Sáb</div>
+          <div class="post cult">
+            <div class="fmt">stories interativo</div>
+            <div class="ttl">Enquete: "Você já conhecia a nova Trok?" + bastidor da semana</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname wknd">Dom</div>
+          <div class="post empty">descanso<br>(reforço de stories opcional)</div>
+        </div>
+      </div>
+      <div class="wfoot">
+        <span><b>Feed:</b> 4 posts</span>
+        <span><b>Stories:</b> 1</span>
+        <span class="vd">Vídeos: 3 (V1·V2·V3)</span>
+        <span><b>Pilares:</b> Institucional + Prova</span>
+      </div>
+    </div>
+
+    <div class="diag">
+      <div class="ic">◎ NOTA</div>
+      <p>Os 3 vídeos-âncora (V1, V2, V3) saem <b>todos da primeira diária de gravação</b> com o Rafael. Publicá-los em dias alternados dá fôlego ao feed e transforma uma única gravação em uma semana inteira de conteúdo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEMANA 2 ================= -->
+<section id="s2">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">S2</span><span class="sec-kicker">Semana 2 · Prova + Convite</span></div>
+    <h2>Quem está à frente</h2>
+    <p>A marca ganha rosto e argumento. Apresentamos o Rafael, provamos o diferencial e começamos a convidar a cidade para a reinauguração. Entra o primeiro respiro educacional para construir autoridade sem vender.</p>
+
+    <div class="week">
+      <div class="whead">
+        <span class="wtag">Semana 2</span>
+        <span class="wt">Rosto, prova e autoridade</span>
+        <span class="wsub">2 vídeos · início do convite à reinauguração</span>
+      </div>
+      <div class="days">
+        <div class="day">
+          <div class="dname">Seg</div>
+          <div class="post inst">
+            <div class="fmt">card estático · feed</div>
+            <div class="ttl">Apresentação do Rafael — "quem está à frente da nova Trok"</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname">Ter</div>
+          <div class="post cult video">
+            <div class="fmt"><span class="vico">▶ VÍDEO</span> · reels · feed</div>
+            <div class="ttl">V4 · A oração / a união da equipe — cultura "família + qualidade"</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname">Qua</div>
+          <div class="post prova">
+            <div class="fmt">carrossel · feed</div>
+            <div class="ttl">"Por que confiar seu carro à Trok" — pilares de diferenciação</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname">Qui</div>
+          <div class="post edu video">
+            <div class="fmt"><span class="vico">▶ VÍDEO</span> · reels · feed</div>
+            <div class="ttl">V5 · Reels educacional — 1 sinal de que seu carro precisa de atenção</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname">Sex</div>
+          <div class="post inst">
+            <div class="fmt">card estático · feed</div>
+            <div class="ttl">Save the date — convite à reinauguração (mesmo criativo do ADS)</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname">Sáb</div>
+          <div class="post prova">
+            <div class="fmt">stories interativo</div>
+            <div class="ttl">Antes/depois do ambiente + caixinha de perguntas sobre a nova fase</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname wknd">Dom</div>
+          <div class="post empty">descanso<br>(reforço de stories opcional)</div>
+        </div>
+      </div>
+      <div class="wfoot">
+        <span><b>Feed:</b> 4 posts</span>
+        <span><b>Stories:</b> 1</span>
+        <span class="vd">Vídeos: 2 (V4·V5)</span>
+        <span><b>Pilares:</b> Institucional · Prova · Cultura · Educacional</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEMANA 3 ================= -->
+<section id="s3">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">S3</span><span class="sec-kicker">Semana 3 · Reinauguração</span></div>
+    <h2>O grande momento</h2>
+    <p>A semana da reinauguração. O convite vira contagem regressiva, o evento acontece e o registro alimenta o feed. É o pico de institucional do mês — a fachada nova, a faixa e a cidade presente viram prova visual do reposicionamento.</p>
+
+    <div class="week">
+      <div class="whead">
+        <span class="wtag">Semana 3</span>
+        <span class="wt">Reinauguração ao vivo</span>
+        <span class="wsub">2 vídeos · registro do evento</span>
+      </div>
+      <div class="days">
+        <div class="day">
+          <div class="dname">Seg</div>
+          <div class="post promo">
+            <div class="fmt">card estático · feed</div>
+            <div class="ttl">Contagem regressiva — "faltam X dias para a nova Trok"</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname">Ter</div>
+          <div class="post prova video">
+            <div class="fmt"><span class="vico">▶ VÍDEO</span> · reels · feed</div>
+            <div class="ttl">V6 · Retrato do mecânico premium — quem cuida do seu carro</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname">Qua</div>
+          <div class="post inst">
+            <div class="fmt">stories · sequência ao vivo</div>
+            <div class="ttl">Reinauguração AO VIVO — cobertura em stories do evento</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname">Qui</div>
+          <div class="post inst video">
+            <div class="fmt"><span class="vico">▶ VÍDEO</span> · institucional · feed</div>
+            <div class="ttl">V7 · Registro da reinauguração — a cidade na nova Trok</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname">Sex</div>
+          <div class="post inst">
+            <div class="fmt">carrossel · feed</div>
+            <div class="ttl">"Como foi a reinauguração" — melhores momentos + agradecimento</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname">Sáb</div>
+          <div class="post prova">
+            <div class="fmt">card estático · feed</div>
+            <div class="ttl">Fachada nova em destaque — a Trok que você vai reconhecer na rua</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname wknd">Dom</div>
+          <div class="post empty">descanso<br>(reforço de stories opcional)</div>
+        </div>
+      </div>
+      <div class="wfoot">
+        <span><b>Feed:</b> 4 posts</span>
+        <span><b>Stories:</b> 1 (cobertura ao vivo)</span>
+        <span class="vd">Vídeos: 2 (V6·V7)</span>
+        <span><b>Pilares:</b> Institucional · Prova · Promocional</span>
+      </div>
+    </div>
+
+    <div class="diag">
+      <div class="ic">◎ NOTA</div>
+      <p>A reinauguração depende da <b>fachada</b>, que é investimento do cliente e está fora do escopo do plano. Se a data escorregar, esta semana vira "prévia da nova fachada" e o registro do evento migra para a Semana 4 — sem quebrar a cadência.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEMANA 4 ================= -->
+<section id="s4">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">S4</span><span class="sec-kicker">Semana 4 · Consolidação</span></div>
+    <h2>Prova social entra em cena</h2>
+    <p>Fechamos o mês transformando a nova fase em confiança comprovada. Entra o primeiro depoimento de cliente — a ponte para o Mês 2, quando a prova social vira o motor. A régua premium se mantém: nada de desconto, tudo de cuidado.</p>
+
+    <div class="week">
+      <div class="whead">
+        <span class="wtag">Semana 4</span>
+        <span class="wt">Depoimento e ponte para o Mês 2</span>
+        <span class="wsub">1 vídeo · primeiro depoimento</span>
+      </div>
+      <div class="days">
+        <div class="day">
+          <div class="dname">Seg</div>
+          <div class="post cult">
+            <div class="fmt">card estático · feed</div>
+            <div class="ttl">Bastidor da equipe — a união como imagem ("família + qualidade")</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname">Ter</div>
+          <div class="post prova video">
+            <div class="fmt"><span class="vico">▶ VÍDEO</span> · depoimento · feed</div>
+            <div class="ttl">V8 · Primeiro depoimento — cliente da nova fase conta a experiência</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname">Qua</div>
+          <div class="post edu">
+            <div class="fmt">carrossel · feed</div>
+            <div class="ttl">"3 sinais de que seu carro precisa de atenção" — autoridade útil</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname">Qui</div>
+          <div class="post prova">
+            <div class="fmt">card estático · feed</div>
+            <div class="ttl">Antes/depois de uma entrega — o cuidado que vira confiança</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname">Sex</div>
+          <div class="post inst">
+            <div class="fmt">card estático · feed</div>
+            <div class="ttl">"Primeiro mês da nova fase" — recap + o que vem por aí</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname">Sáb</div>
+          <div class="post prova">
+            <div class="fmt">stories interativo</div>
+            <div class="ttl">Enquete de satisfação + destaque fixado "Nova Fase"</div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="dname wknd">Dom</div>
+          <div class="post empty">descanso<br>(reforço de stories opcional)</div>
+        </div>
+      </div>
+      <div class="wfoot">
+        <span><b>Feed:</b> 4 posts</span>
+        <span><b>Stories:</b> 1</span>
+        <span class="vd">Vídeos: 1 (V8)</span>
+        <span><b>Pilares:</b> Prova · Educacional · Institucional · Cultura</span>
+      </div>
+    </div>
+
+    <div class="growth">
+      <div class="gl">Visão Growth</div>
+      <p>O V8 abre o <b>growth loop de percepção premium</b>: entrega impecável → cliente satisfeito → depoimento publicado → nova percepção premium → cliente disposto a pagar mais → nova entrega impecável. A partir daqui, cada depoimento vira criativo de ADS e alimenta os testes A/B de narrativa (cultura × ambiente × processo) que começam no Mês 2.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESUMO DE VÍDEOS ================= -->
+<section id="resumo-videos">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">8/8</span><span class="sec-kicker">Os 8 vídeos do mês</span></div>
+    <h2>Ordem de gravação</h2>
+    <p>Os três primeiros são os vídeos-âncora da nova fase — grave-os na <b>primeira diária</b> com o Rafael. Os demais podem ser distribuídos em uma segunda diária no meio do mês.</p>
+
+    <table class="tbl">
+      <tr>
+        <th>#</th><th>Vídeo</th><th>Formato</th><th>Pilar</th><th>Publica em</th>
+      </tr>
+      <tr>
+        <td class="np">V1</td>
+        <td><b>Manifesto da nova fase</b><br>Rafael abre quem assumiu, o que muda, o que permanece</td>
+        <td>Reels</td>
+        <td><span class="tag-p tag-inst">Institucional</span></td>
+        <td>Sem 1 · Seg</td>
+      </tr>
+      <tr>
+        <td class="np">V2</td>
+        <td><b>"O que ninguém mostra"</b><br>Tour pelo ambiente limpo e organizado</td>
+        <td>Reels</td>
+        <td><span class="tag-p tag-prova">Prova</span></td>
+        <td>Sem 1 · Qua</td>
+      </tr>
+      <tr>
+        <td class="np">V3</td>
+        <td><b>A entrega como embalagem</b><br>O ritual de entrega premium do carro</td>
+        <td>Reels</td>
+        <td><span class="tag-p tag-prova">Prova</span></td>
+        <td>Sem 1 · Sex</td>
+      </tr>
+      <tr>
+        <td class="np">V4</td>
+        <td><b>A oração / a união da equipe</b><br>A cultura "família + qualidade" em cena</td>
+        <td>Reels</td>
+        <td><span class="tag-p tag-cult">Cultura</span></td>
+        <td>Sem 2 · Ter</td>
+      </tr>
+      <tr>
+        <td class="np">V5</td>
+        <td><b>Educacional — 1 dor do carro</b><br>Dica rápida e útil, autoridade sem vender</td>
+        <td>Reels</td>
+        <td><span class="tag-p tag-edu">Educacional</span></td>
+        <td>Sem 2 · Qui</td>
+      </tr>
+      <tr>
+        <td class="np">V6</td>
+        <td><b>Retrato do mecânico premium</b><br>Quem cuida do seu carro — rosto e confiança</td>
+        <td>Reels</td>
+        <td><span class="tag-p tag-prova">Prova</span></td>
+        <td>Sem 3 · Ter</td>
+      </tr>
+      <tr>
+        <td class="np">V7</td>
+        <td><b>Registro da reinauguração</b><br>A cidade na nova Trok — evento ao vivo</td>
+        <td>Institucional</td>
+        <td><span class="tag-p tag-inst">Institucional</span></td>
+        <td>Sem 3 · Qui</td>
+      </tr>
+      <tr>
+        <td class="np">V8</td>
+        <td><b>Primeiro depoimento</b><br>Cliente da nova fase conta a experiência</td>
+        <td>Depoimento</td>
+        <td><span class="tag-p tag-prova">Prova</span></td>
+        <td>Sem 4 · Ter</td>
+      </tr>
+    </table>
+
+    <div class="growth">
+      <div class="gl">Balanço de pilares — Mês 1</div>
+      <p>A grade pende intencionalmente para <b>institucional (≈40%)</b> e <b>prova de qualidade (≈30%)</b>, com <b>educacional</b> e <b>cultura</b> compondo o respiro e <b>promocional</b> em dose mínima — exatamente o mix definido para uma fase de reposicionamento. Nada de brigar por preço: o argumento é cuidado, não desconto. Conforme a marca amadurece (Mês 2+), o peso migra de institucional para prova e educacional.</p>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ============================================================= -->
+<!-- ===================  PARTE 2 · ROTEIROS & COPY  ============== -->
+<!-- ============================================================= -->
+
+<section id="metodo">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">✎</span><span class="sec-kicker">Como estes textos foram construídos</span></div>
+    <h2>O método aplicado</h2>
+    <p>O livro do Maccedo é de resposta direta — feito para vender com oferta, escassez e desconto. Aqui a lógica é outra: no Mês 1 estamos <b>plantando percepção premium</b>, e nossa própria régua diz para nunca brigar por preço. Então usei as técnicas dele calibradas para <b>marca e prova</b>, não para promoção agressiva.</p>
+
+    <div class="method">
+      <div class="ml">Princípios que guiaram cada peça</div>
+      <p><b>AIDA</b> na espinha de cada texto: a headline captura a Atenção, a linha fina abre o Interesse, o corpo constrói o Desejo com prova concreta, e o CTA pede a Ação.</p>
+      <p><b>Os 4 U's</b> na headline sempre que couber: útil, único, ultraespecífico e — com parcimônia, para não soar desesperado — urgente.</p>
+      <p><b>Especificidade acima de tudo:</b> "33 anos", "7 pontos de checagem", números reais em vez de adjetivos vazios. Fato vende mais que superlativo.</p>
+      <p><b>Sem gatilho forçado de planilha:</b> como o autor insiste, o texto vem natural e verdadeiro. Nada de escassez fabricada ou promessa de milagre — isso quebraria o premium.</p>
+      <div class="tags">
+        <span>Headline (4 U's)</span><span>Quadro futuro</span><span>Prova concreta</span><span>Inimigo comum</span><span>Pronome "você"</span><span>Verbos de comando no CTA</span><span>Contraste</span><span>Storytelling</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">8</span><span class="sec-kicker">Os roteiros de vídeo</span></div>
+    <h2>Roteiros prontos</h2>
+    <p>Cada roteiro traz o gancho de abertura (os 3 primeiros segundos que seguram o espectador), a sequência de cenas com falas sugeridas para o Rafael, a legenda do post e o CTA. Grave V1, V2 e V3 na primeira diária.</p>
+
+    <!-- V1 -->
+    <div class="piece v">
+      <div class="ph">
+        <span class="pid">V1</span>
+        <span class="pt">Manifesto da nova fase</span>
+        <span class="pmeta">Reels · 45–60s<br>Institucional · Sem 1</span>
+      </div>
+      <div class="pbody">
+        <div class="field">
+          <div class="fl">Gancho (0–3s) — abre um loop</div>
+          <div class="fv big">"Essa oficina tem 33 anos. E entrou numa nova fase. Deixa eu te contar o que muda — e o que NUNCA vai mudar."</div>
+        </div>
+        <div class="field">
+          <div class="fl">Roteiro — cenas & falas</div>
+          <div class="scenes">
+            <div class="scene"><div class="st">Cena 1 · Rafael em frente ao ponto</div><div class="sv"><em>"Meu nome é Rafael, e eu estou à frente da Trok Car."</em> — olhando pra câmera, sem pressa.</div></div>
+            <div class="scene"><div class="st">Cena 2 · Corte para o ambiente</div><div class="sv"><em>"Chegou a hora de mostrar a Trok numa nova fase: novo visual, novo espaço, o mesmo cuidado de sempre — agora à vista de todo mundo."</em> Imagens do espaço.</div></div>
+            <div class="scene"><div class="st">Cena 3 · Fecha o loop (a promessa)</div><div class="sv"><em>"O que nunca muda são os 33 anos de confiança que já entregamos pra essa cidade."</em></div></div>
+            <div class="scene"><div class="st">Cena 4 · Encerramento</div><div class="sv"><em>"A Trok entrou numa nova fase. Vem ver de perto."</em></div></div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="fl">Legenda do post</div>
+          <div class="fv copy">A Trok Car entrou numa nova fase — sem mudar de palavra.
+
+São <b>33 anos cuidando dos carros de Três Lagoas</b>, e agora com uma cara nova, um espaço renovado e o mesmo compromisso de sempre: tratar o seu carro como se fosse o nosso.
+
+O cuidado sempre esteve aqui. Agora ele está à vista. 🔧</div>
+        </div>
+        <div class="field cta">
+          <div class="fl">CTA</div>
+          <div class="fv ctav">Passa aqui e conhece a nova Trok. Chama no WhatsApp (link na bio) e agenda seu horário.</div>
+        </div>
+        <div class="legenda"><b>Técnicas:</b> loop de abertura · contraste (muda / não muda) · especificidade (33 anos) · verbo de comando no CTA.</div>
+      </div>
+    </div>
+
+    <!-- V2 -->
+    <div class="piece v">
+      <div class="ph">
+        <span class="pid">V2</span>
+        <span class="pt">"O que ninguém mostra"</span>
+        <span class="pmeta">Reels · 30–45s<br>Prova · Sem 1</span>
+      </div>
+      <div class="pbody">
+        <div class="field">
+          <div class="fl">Gancho (0–3s) — inimigo comum</div>
+          <div class="fv big">"Você já entregou seu carro numa oficina de chão sujo, graxa por todo lado, e ficou com aquela sensação de 'será que vão cuidar direito?'"</div>
+        </div>
+        <div class="field">
+          <div class="fl">Roteiro — cenas & falas</div>
+          <div class="scenes">
+            <div class="scene"><div class="st">Cena 1 · O inimigo comum (narração)</div><div class="sv">Rafael, em off, enquanto a câmera anda pelo espaço limpo: <em>"A gente decidiu mostrar o que quase nenhuma oficina mostra."</em></div></div>
+            <div class="scene"><div class="st">Cena 2 · Tour pelo ambiente</div><div class="sv">Piso limpo, ferramentas organizadas, iluminação. <em>"Aqui o seu carro fica num lugar organizado, do começo ao fim."</em></div></div>
+            <div class="scene"><div class="st">Cena 3 · O porquê</div><div class="sv"><em>"Porque a gente acredita numa coisa simples: quem cuida do lugar, cuida do carro."</em></div></div>
+            <div class="scene"><div class="st">Cena 4 · Convite</div><div class="sv"><em>"Vem ver com seus próprios olhos."</em></div></div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="fl">Legenda do post</div>
+          <div class="fv copy">Oficina boa não tem o que esconder. 👀
+
+Na nova Trok Car, o ambiente onde o seu carro fica é <b>limpo, organizado e do jeito que você gostaria de encontrar</b>. Porque cuidado de verdade começa muito antes de abrir o capô.
+
+Esse é o padrão que a gente decidiu adotar — e não abre mão.</div>
+        </div>
+        <div class="field cta">
+          <div class="fl">CTA</div>
+          <div class="fv ctav">Quer ver de perto? Agenda uma visita pelo WhatsApp e venha conhecer o espaço.</div>
+        </div>
+        <div class="legenda"><b>Técnicas:</b> inimigo comum (a oficina suja) · quadro de contraste · "você" · prova visual.</div>
+      </div>
+    </div>
+
+    <!-- V3 -->
+    <div class="piece v">
+      <div class="ph">
+        <span class="pid">V3</span>
+        <span class="pt">A entrega como embalagem</span>
+        <span class="pmeta">Reels · 30–45s<br>Prova · Sem 1</span>
+      </div>
+      <div class="pbody">
+        <div class="field">
+          <div class="fl">Gancho (0–3s) — quadro futuro</div>
+          <div class="fv big">"Imagina buscar seu carro e ele estar mais limpo do que quando você deixou."</div>
+        </div>
+        <div class="field">
+          <div class="fl">Roteiro — cenas & falas</div>
+          <div class="scenes">
+            <div class="scene"><div class="st">Cena 1 · O ritual começa</div><div class="sv">Mãos passando o pano final, detalhe do carro pronto. Narração: <em>"Pra gente, entregar o carro é a parte mais importante do serviço."</em></div></div>
+            <div class="scene"><div class="st">Cena 2 · O cuidado no detalhe</div><div class="sv"><em>"Ele sai limpo, revisado e conferido — pronto pra você só entrar e dirigir."</em></div></div>
+            <div class="scene"><div class="st">Cena 3 · A entrega ao cliente</div><div class="sv">Rafael entregando a chave, aperto de mão. <em>"Isso aqui não é só um carro consertado. É um cliente bem tratado."</em></div></div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="fl">Legenda do post</div>
+          <div class="fv copy">O serviço não termina quando o carro fica pronto. Termina quando <b>ele volta pra você impecável</b>. ✨
+
+Na nova Trok, a entrega é tratada como deveria ser em todo lugar: carro limpo, revisado e conferido, ponto por ponto. Do jeito que você merece receber.
+
+Cuidar do detalhe é o que separa quem conserta de quem cuida.</div>
+        </div>
+        <div class="field cta">
+          <div class="fl">CTA</div>
+          <div class="fv ctav">Agende seu serviço no WhatsApp e sinta a diferença já na entrega.</div>
+        </div>
+        <div class="legenda"><b>Técnicas:</b> quadro futuro (imagina buscar…) · vender o sonho, não a característica · CTA com verbo de comando.</div>
+      </div>
+    </div>
+
+    <!-- V4 -->
+    <div class="piece v">
+      <div class="ph">
+        <span class="pid">V4</span>
+        <span class="pt">A união da equipe</span>
+        <span class="pmeta">Reels · 30–45s<br>Cultura · Sem 2</span>
+      </div>
+      <div class="pbody">
+        <div class="field">
+          <div class="fl">Gancho (0–3s)</div>
+          <div class="fv big">"Por trás de todo carro bem cuidado, tem uma equipe que se importa. Deixa eu te apresentar a nossa."</div>
+        </div>
+        <div class="field">
+          <div class="fl">Roteiro — cenas & falas</div>
+          <div class="scenes">
+            <div class="scene"><div class="st">Cena 1 · A equipe reunida</div><div class="sv">Momento de união (a oração / o café / o começo do dia). Narração do Rafael: <em>"A gente começa o dia junto."</em></div></div>
+            <div class="scene"><div class="st">Cena 2 · Cada um no seu ofício</div><div class="sv">Cortes rápidos da equipe trabalhando com atenção. <em>"Cada um aqui trata o carro do cliente como trataria o próprio."</em></div></div>
+            <div class="scene"><div class="st">Cena 3 · O fechamento humano</div><div class="sv"><em>"No fim, não é sobre motor. É sobre gente cuidando de gente."</em></div></div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="fl">Legenda do post</div>
+          <div class="fv copy">Máquina qualquer um tem. <b>Gente que se importa é o que faz a diferença.</b> 🤝
+
+Essa é a equipe da nova Trok Car — a mesma que trata o seu carro com o cuidado que a gente teria com o nosso. Aqui o trabalho começa com união e termina com orgulho.
+
+Família e qualidade não são palavra bonita na parede. São o jeito que a gente trabalha.</div>
+        </div>
+        <div class="field cta">
+          <div class="fl">CTA</div>
+          <div class="fv ctav">Venha ser bem atendido por quem faz com cuidado. Chama no WhatsApp.</div>
+        </div>
+        <div class="legenda"><b>Técnicas:</b> storytelling · contraste (máquina x gente) · conexão emocional.</div>
+      </div>
+    </div>
+
+    <!-- V5 -->
+    <div class="piece v">
+      <div class="ph">
+        <span class="pid">V5</span>
+        <span class="pt">Educacional — 1 sinal do carro</span>
+        <span class="pmeta">Reels · 30–40s<br>Educacional · Sem 2</span>
+      </div>
+      <div class="pbody">
+        <div class="field">
+          <div class="fl">Gancho (0–3s) — útil + urgente leve</div>
+          <div class="fv big">"Se o seu carro está fazendo ISSO, não deixe pra depois. Pode sair muito mais caro."</div>
+        </div>
+        <div class="field">
+          <div class="fl">Roteiro — cenas & falas</div>
+          <div class="scenes">
+            <div class="scene"><div class="st">Cena 1 · O sinal (exemplo: barulho no freio)</div><div class="sv">Rafael aponta o ponto no carro. <em>"Aquele barulhinho de guincho quando você freia? Ele está te avisando."</em></div></div>
+            <div class="scene"><div class="st">Cena 2 · O porquê importa</div><div class="sv"><em>"Ignorar isso hoje pode virar um problema três vezes maior lá na frente — e no seu bolso."</em></div></div>
+            <div class="scene"><div class="st">Cena 3 · A orientação (autoridade sem vender)</div><div class="sv"><em>"O certo é checar assim que perceber. Leva cinco minutos e te dá tranquilidade."</em></div></div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="fl">Legenda do post</div>
+          <div class="fv copy">Seu carro fala com você. A questão é: você está ouvindo? 👂
+
+Aquele barulho no freio não é frescura — é aviso. E <b>quanto antes você checa, mais barato resolve</b>. Deixar pra depois é o jeito mais rápido de transformar um ajuste simples numa conta grande.
+
+Salva esse post pra lembrar. E qualquer dúvida, a gente confere pra você sem compromisso.</div>
+        </div>
+        <div class="field cta">
+          <div class="fl">CTA</div>
+          <div class="fv ctav">Notou algum sinal? Manda mensagem no WhatsApp e a gente te orienta.</div>
+        </div>
+        <div class="legenda"><b>Técnicas:</b> utilidade (4 U's) · urgência leve · autoridade sem venda direta · "salva esse post" (retenção).</div>
+      </div>
+    </div>
+
+    <!-- V6 -->
+    <div class="piece v">
+      <div class="ph">
+        <span class="pid">V6</span>
+        <span class="pt">Retrato do mecânico premium</span>
+        <span class="pmeta">Reels · 30–45s<br>Prova · Sem 3</span>
+      </div>
+      <div class="pbody">
+        <div class="field">
+          <div class="fl">Gancho (0–3s)</div>
+          <div class="fv big">"Você confiaria seu carro a quem? Deixa eu te mostrar as mãos que vão cuidar dele."</div>
+        </div>
+        <div class="field">
+          <div class="fl">Roteiro — cenas & falas</div>
+          <div class="scenes">
+            <div class="scene"><div class="st">Cena 1 · Retrato do profissional</div><div class="sv">Close no mecânico trabalhando com atenção. Narração: <em>"Esse é o [nome]. Tem [X] anos de estrada."</em></div></div>
+            <div class="scene"><div class="st">Cena 2 · O cuidado no gesto</div><div class="sv"><em>"Ele não trata o seu carro como serviço. Trata como responsabilidade."</em></div></div>
+            <div class="scene"><div class="st">Cena 3 · Fechamento</div><div class="sv"><em>"Aqui, quem cuida do seu carro tem nome, tem rosto e tem orgulho do que faz."</em></div></div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="fl">Legenda do post</div>
+          <div class="fv copy">Confiança não é com "a oficina". É com <b>a pessoa que coloca a mão no seu carro</b>. 🔧
+
+Por isso a gente faz questão de te apresentar quem trabalha aqui. Gente experiente, que trata cada veículo com a responsabilidade de quem sabe que ali dentro vai a segurança da sua família.
+
+Na nova Trok, quem cuida do seu carro tem nome e tem rosto.</div>
+        </div>
+        <div class="field cta">
+          <div class="fl">CTA</div>
+          <div class="fv ctav">Venha ser atendido por quem entende. Agende pelo WhatsApp.</div>
+        </div>
+        <div class="legenda"><b>Técnicas:</b> pergunta que engaja · humanização · prova de autoridade (experiência).</div>
+      </div>
+    </div>
+
+    <!-- V7 -->
+    <div class="piece v">
+      <div class="ph">
+        <span class="pid">V7</span>
+        <span class="pt">Registro da reinauguração</span>
+        <span class="pmeta">Institucional · 40–60s<br>Institucional · Sem 3</span>
+      </div>
+      <div class="pbody">
+        <div class="field">
+          <div class="fl">Gancho (0–3s)</div>
+          <div class="fv big">"Foi assim que a cidade conheceu a nova Trok."</div>
+        </div>
+        <div class="field">
+          <div class="fl">Roteiro — cenas & falas</div>
+          <div class="scenes">
+            <div class="scene"><div class="st">Cena 1 · Melhores momentos do evento</div><div class="sv">Cortes da reinauguração: pessoas, fachada nova, movimento. Trilha animada.</div></div>
+            <div class="scene"><div class="st">Cena 2 · Depoimento espontâneo</div><div class="sv">Um visitante ou cliente falando rápido: <em>"Ficou outra coisa."</em></div></div>
+            <div class="scene"><div class="st">Cena 3 · Agradecimento do Rafael</div><div class="sv"><em>"Obrigado, Três Lagoas. Isso aqui é só o começo."</em></div></div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="fl">Legenda do post</div>
+          <div class="fv copy">Que dia! 🎉
+
+Obrigado a todo mundo que veio conhecer a <b>nova Trok Car</b> de perto. Ver a cidade abraçar essa nova fase confirma o que a gente já sentia: Três Lagoas estava esperando por um lugar assim.
+
+Isso aqui é só o começo. E você faz parte dele.</div>
+        </div>
+        <div class="field cta">
+          <div class="fl">CTA</div>
+          <div class="fv ctav">Não veio? Passa qualquer dia dessa semana e conhece. Chama no WhatsApp.</div>
+        </div>
+        <div class="legenda"><b>Técnicas:</b> prova social ao vivo · pertencimento ("você faz parte") · loop pro futuro ("só o começo").</div>
+      </div>
+    </div>
+
+    <!-- V8 -->
+    <div class="piece v">
+      <div class="ph">
+        <span class="pid">V8</span>
+        <span class="pt">Primeiro depoimento</span>
+        <span class="pmeta">Depoimento · 30–45s<br>Prova · Sem 4</span>
+      </div>
+      <div class="pbody">
+        <div class="field">
+          <div class="fl">Gancho (0–3s) — prova concreta</div>
+          <div class="fv big">Abrir com a melhor frase do cliente, em texto na tela: "Achei que era só mais uma oficina. Me enganei."</div>
+        </div>
+        <div class="field">
+          <div class="fl">Roteiro — cenas & falas</div>
+          <div class="scenes">
+            <div class="scene"><div class="st">Cena 1 · O cliente conta a dor inicial</div><div class="sv">Pergunta guia (fora do quadro): <em>"Como você chegou aqui?"</em> — cliente responde naturalmente.</div></div>
+            <div class="scene"><div class="st">Cena 2 · A experiência</div><div class="sv">Cliente descreve o atendimento e a entrega. Deixe espontâneo, sem decorar.</div></div>
+            <div class="scene"><div class="st">Cena 3 · A recomendação</div><div class="sv"><em>"Recomendaria pra quem?"</em> — a resposta fecha o vídeo.</div></div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="fl">Legenda do post</div>
+          <div class="fv copy">A melhor propaganda é a que o cliente faz. 💬
+
+O [nome] chegou desconfiado — como todo mundo que já se decepcionou com oficina. Saiu falando que <b>encontrou um lugar de confiança pra chamar de "meu mecânico"</b>.
+
+É pra isso que a gente trabalha todo dia. Um cliente satisfeito de cada vez.</div>
+        </div>
+        <div class="field cta">
+          <div class="fl">CTA</div>
+          <div class="fv ctav">Quer sentir na prática? Agende seu primeiro serviço pelo WhatsApp.</div>
+        </div>
+        <div class="legenda"><b>Técnicas:</b> prova social (a mais forte de todas) · storytelling da superação · headline com a frase do próprio cliente.</div>
+      </div>
+    </div>
+
+    <div class="growth">
+      <div class="gl">Visão Growth</div>
+      <p>O V8 é o começo do <b>banco de depoimentos</b>. Cada cliente satisfeito filmado vira, ao mesmo tempo, post orgânico e criativo de ADS no Mês 2. A partir daí entram os <b>testes A/B de headline</b>: a mesma peça com o gancho "Achei que era só mais uma oficina" contra "Confiança não é com a oficina, é com a pessoa" — o dado decide qual narrativa converte melhor.</p>
+    </div>
+  </div>
+</section>
+
+<section id="cards">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">C</span><span class="sec-kicker">A copy dos cards estáticos</span></div>
+    <h2>Cards prontos</h2>
+    <p>Os cards da abertura (Semanas 1 e 2). Cada um traz <b>headline</b> (o que vai grande na arte), <b>linha fina</b> (o apoio logo abaixo), <b>corpo/copy</b> (a legenda do post) e <b>CTA</b>. A headline é o elemento que mais importa — como diz o método, 70% a 80% das pessoas leem só ela.</p>
+
+    <!-- C1 -->
+    <div class="piece">
+      <div class="ph">
+        <span class="pid">C1</span>
+        <span class="pt">"A Trok mudou"</span>
+        <span class="pmeta">Card estático · Feed<br>Institucional · Sem 1</span>
+      </div>
+      <div class="pbody">
+        <div class="field"><div class="fl">Headline (na arte)</div><div class="fv big">A TROK MUDOU.<br>A CONFIANÇA, NÃO.</div></div>
+        <div class="field"><div class="fl">Linha fina</div><div class="fv">Novo visual, novo espaço, novo padrão — sobre os mesmos 33 anos de história.</div></div>
+        <div class="field"><div class="fl">Corpo / legenda</div><div class="fv copy">Tem novidade grande na Trok Car. 🔧
+
+A gente entrou numa nova fase: novo visual, espaço renovado e um jeito de atender à altura do cuidado que sempre teve. Mas tem uma coisa que a gente faz questão de manter — <b>os 33 anos de confiança que já construímos com Três Lagoas</b>.
+
+Vem acompanhar essa nova fase de perto.</div></div>
+        <div class="field cta"><div class="fl">CTA</div><div class="fv ctav">Siga a @trokcarbrasil e ative as notificações pra não perder nada.</div></div>
+        <div class="legenda"><b>Técnicas:</b> contraste (mudou / não mudou) · especificidade (33 anos).</div>
+      </div>
+    </div>
+
+    <!-- C2 -->
+    <div class="piece">
+      <div class="ph">
+        <span class="pid">C2</span>
+        <span class="pt">O que muda / o que continua</span>
+        <span class="pmeta">Carrossel · Feed<br>Institucional · Sem 1</span>
+      </div>
+      <div class="pbody">
+        <div class="field"><div class="fl">Headline (capa do carrossel)</div><div class="fv big">O QUE MUDA E O QUE NUNCA VAI MUDAR NA TROK</div></div>
+        <div class="field"><div class="fl">Linha fina</div><div class="fv">Arrasta pro lado e conhece a nova fase — sem perder o que já era bom.</div></div>
+        <div class="field"><div class="fl">Sequência de slides</div>
+          <div class="scenes">
+            <div class="scene"><div class="st">Slide 1 · capa</div><div class="sv">A headline acima.</div></div>
+            <div class="scene"><div class="st">Slide 2 · MUDA</div><div class="sv"><b>Novo visual e identidade</b> — a Trok com a cara da nova fase.</div></div>
+            <div class="scene"><div class="st">Slide 3 · MUDA</div><div class="sv"><b>Novo padrão de ambiente</b> — limpo e organizado.</div></div>
+            <div class="scene"><div class="st">Slide 4 · MUDA</div><div class="sv"><b>Nova forma de atender</b> — do orçamento à entrega.</div></div>
+            <div class="scene"><div class="st">Slide 5 · CONTINUA</div><div class="sv"><b>33 anos de história</b> na cidade.</div></div>
+            <div class="scene"><div class="st">Slide 6 · CONTINUA</div><div class="sv"><b>A confiança</b> de quem já é cliente.</div></div>
+            <div class="scene"><div class="st">Slide 7 · fecho</div><div class="sv">"A nova Trok. Vem ver." + CTA.</div></div>
+          </div>
+        </div>
+        <div class="field"><div class="fl">Corpo / legenda</div><div class="fv copy">Toda mudança boa respeita o que já valia a pena. 👇
+
+A gente renovou o visual, o ambiente e o atendimento da Trok Car. Mas os <b>33 anos de confiança</b> continuam de pé — porque história boa não se joga fora, se honra.
+
+Arrasta pro lado e vê o que mudou (e o que jamais vai mudar).</div></div>
+        <div class="field cta"><div class="fl">CTA</div><div class="fv ctav">Curtiu a nova fase? Salva o post e passa aqui pra conhecer.</div></div>
+        <div class="legenda"><b>Técnicas:</b> estrutura de contraste em carrossel · especificidade · "salva o post".</div>
+      </div>
+    </div>
+
+    <!-- C3 -->
+    <div class="piece">
+      <div class="ph">
+        <span class="pid">C3</span>
+        <span class="pt">Convite à reinauguração</span>
+        <span class="pmeta">Card estático · Feed + ADS<br>Institucional · Sem 2</span>
+      </div>
+      <div class="pbody">
+        <div class="field"><div class="fl">Headline (na arte)</div><div class="fv big">TRÊS LAGOAS,<br>VEM CONHECER A NOVA TROK.</div></div>
+        <div class="field"><div class="fl">Linha fina</div><div class="fv">Reinauguração dia [DATA], a partir das [HORA]. Você está convidado.</div></div>
+        <div class="field"><div class="fl">Corpo / legenda</div><div class="fv copy">Marca aí na agenda: dia <b>[DATA]</b> a nova Trok Car abre as portas pra cidade. 🎉
+
+Vem ver de perto o novo espaço, conhecer a equipe e entender por que a gente diz que essa é uma nova fase — não só uma reforma.
+
+Vai ter [café / brinde / condições especiais de inauguração]. Traz a família.</div></div>
+        <div class="field cta"><div class="fl">CTA</div><div class="fv ctav">Confirma presença no WhatsApp (link na bio) e vem com a gente.</div></div>
+        <div class="legenda"><b>Técnicas:</b> convite direto · "você" · verbo de comando · este é o mesmo criativo do ADS geolocalizado.</div>
+      </div>
+    </div>
+
+    <!-- C4 -->
+    <div class="piece">
+      <div class="ph">
+        <span class="pid">C4</span>
+        <span class="pt">Apresentação do Rafael</span>
+        <span class="pmeta">Card estático · Feed<br>Institucional · Sem 2</span>
+      </div>
+      <div class="pbody">
+        <div class="field"><div class="fl">Headline (na arte)</div><div class="fv big">QUEM ESTÁ À FRENTE DA NOVA TROK</div></div>
+        <div class="field"><div class="fl">Linha fina</div><div class="fv">Prazer, sou o Rafael. E tenho um compromisso com o seu carro.</div></div>
+        <div class="field"><div class="fl">Corpo / legenda</div><div class="fv copy">Toda marca de confiança tem um rosto por trás. O meu é esse. 👋
+
+Sou o Rafael, estou à frente da Trok Car e conduzo o trabalho por uma ideia simples: <b>tratar o carro de cada cliente como se fosse o meu</b>. Ambiente limpo, atendimento honesto e entrega impecável não são diferencial — pra mim, são o mínimo.
+
+Se você ainda não me conhece, esse é o convite pra gente se conhecer.</div></div>
+        <div class="field cta"><div class="fl">CTA</div><div class="fv ctav">Chama no WhatsApp e fala comigo. Vou gostar de te atender.</div></div>
+        <div class="legenda"><b>Técnicas:</b> humanização · rapport (história/compromisso pessoal) · CTA em primeira pessoa.</div>
+      </div>
+    </div>
+
+    <!-- C5 -->
+    <div class="piece">
+      <div class="ph">
+        <span class="pid">C5</span>
+        <span class="pt">Por que confiar seu carro à Trok</span>
+        <span class="pmeta">Carrossel · Feed<br>Prova · Sem 2</span>
+      </div>
+      <div class="pbody">
+        <div class="field"><div class="fl">Headline (capa)</div><div class="fv big">3 MOTIVOS PRA CONFIAR SEU CARRO À NOVA TROK</div></div>
+        <div class="field"><div class="fl">Linha fina</div><div class="fv">Não é promessa. É o padrão que a gente adotou.</div></div>
+        <div class="field"><div class="fl">Sequência de slides</div>
+          <div class="scenes">
+            <div class="scene"><div class="st">Slide 1 · capa</div><div class="sv">A headline acima.</div></div>
+            <div class="scene"><div class="st">Slide 2 · Motivo 1</div><div class="sv"><b>Ambiente que respeita seu carro</b> — limpo e organizado do começo ao fim.</div></div>
+            <div class="scene"><div class="st">Slide 3 · Motivo 2</div><div class="sv"><b>Gente com nome e experiência</b> — quem cuida do seu carro tem rosto.</div></div>
+            <div class="scene"><div class="st">Slide 4 · Motivo 3</div><div class="sv"><b>Entrega conferida</b> — o carro volta pronto e impecável.</div></div>
+            <div class="scene"><div class="st">Slide 5 · fecho</div><div class="sv">"33 anos de história. Uma nova fase." + CTA.</div></div>
+          </div>
+        </div>
+        <div class="field"><div class="fl">Corpo / legenda</div><div class="fv copy">Confiança se conquista com detalhe, não com discurso. 🔧
+
+Reunimos os <b>3 motivos</b> que fazem de você deixar seu carro na Trok com tranquilidade. Cada um deles é algo que a gente faz todo dia — e não abre mão.
+
+Arrasta pro lado e confere. Depois, vem viver isso na prática.</div></div>
+        <div class="field cta"><div class="fl">CTA</div><div class="fv ctav">Agende seu serviço pelo WhatsApp e confira você mesmo.</div></div>
+        <div class="legenda"><b>Técnicas:</b> headline ultraespecífica (número) · benefícios em vez de características · quebra de objeção.</div>
+      </div>
+    </div>
+
+    <!-- C6 -->
+    <div class="piece">
+      <div class="ph">
+        <span class="pid">C6</span>
+        <span class="pt">Ambiente antes/depois</span>
+        <span class="pmeta">Card estático · Feed<br>Prova · Sem 2</span>
+      </div>
+      <div class="pbody">
+        <div class="field"><div class="fl">Headline (na arte)</div><div class="fv big">O LUGAR ONDE SEU CARRO FICA DIZ MUITO.</div></div>
+        <div class="field"><div class="fl">Linha fina</div><div class="fv">Foto do espaço limpo e organizado. Repare no detalhe.</div></div>
+        <div class="field"><div class="fl">Corpo / legenda</div><div class="fv copy">Você deixaria seu carro num lugar bagunçado e sujo? A gente também não. 🧹
+
+Por isso o espaço da nova Trok é assim: <b>organizado, iluminado e limpo</b> — do jeito que todo carro merece esperar. Porque quem capricha no ambiente, capricha no serviço.
+
+O cuidado que você vê aqui é o mesmo que vai pro seu veículo.</div></div>
+        <div class="field cta"><div class="fl">CTA</div><div class="fv ctav">Vem conhecer o espaço. Agenda uma visita no WhatsApp.</div></div>
+        <div class="legenda"><b>Técnicas:</b> pergunta que engaja · inimigo comum (o lugar sujo) · prova visual.</div>
+      </div>
+    </div>
+
+    <!-- C7 -->
+    <div class="piece">
+      <div class="ph">
+        <span class="pt">Card educacional</span>
+        <span class="pid">C7</span>
+        <span class="pmeta">Carrossel · Feed<br>Educacional · Sem 4</span>
+      </div>
+      <div class="pbody">
+        <div class="field"><div class="fl">Headline (capa)</div><div class="fv big">3 SINAIS DE QUE SEU CARRO ESTÁ PEDINDO SOCORRO</div></div>
+        <div class="field"><div class="fl">Linha fina</div><div class="fv">O 2º quase todo mundo ignora — e se arrepende depois.</div></div>
+        <div class="field"><div class="fl">Sequência de slides</div>
+          <div class="scenes">
+            <div class="scene"><div class="st">Slide 1 · capa</div><div class="sv">A headline acima.</div></div>
+            <div class="scene"><div class="st">Slide 2 · Sinal 1</div><div class="sv"><b>Barulho ao frear</b> — o freio avisando antes de falhar.</div></div>
+            <div class="scene"><div class="st">Slide 3 · Sinal 2</div><div class="sv"><b>Luz no painel acesa</b> — o "ignora que passa" que sai caro.</div></div>
+            <div class="scene"><div class="st">Slide 4 · Sinal 3</div><div class="sv"><b>Vibração ou puxada pro lado</b> — alinhamento / suspensão pedindo atenção.</div></div>
+            <div class="scene"><div class="st">Slide 5 · fecho</div><div class="sv">"Notou algum? A gente confere pra você." + CTA.</div></div>
+          </div>
+        </div>
+        <div class="field"><div class="fl">Corpo / legenda</div><div class="fv copy">Seu carro avisa antes de dar problema. Só precisa saber escutar. 👂
+
+Listamos os <b>3 sinais mais comuns</b> que a maioria das pessoas ignora — até virar dor de cabeça (e conta alta). Ler agora pode te poupar bem mais que alguns minutos.
+
+Salva esse post e manda pra aquele amigo que sempre "deixa pra depois".</div></div>
+        <div class="field cta"><div class="fl">CTA</div><div class="fv ctav">Notou algum sinal? Chama no WhatsApp que a gente te orienta sem compromisso.</div></div>
+        <div class="legenda"><b>Técnicas:</b> curiosidade ("o 2º quase todo mundo ignora") · utilidade · compartilhamento (growth loop) · autoridade sem venda.</div>
+      </div>
+    </div>
+
+    <!-- C8 -->
+    <div class="piece">
+      <div class="ph">
+        <span class="pid">C8</span>
+        <span class="pt">Bastidor da equipe</span>
+        <span class="pmeta">Card estático · Feed<br>Cultura · Sem 4</span>
+      </div>
+      <div class="pbody">
+        <div class="field"><div class="fl">Headline (na arte)</div><div class="fv big">POR TRÁS DO SEU CARRO, TEM GENTE QUE SE IMPORTA.</div></div>
+        <div class="field"><div class="fl">Linha fina</div><div class="fv">Foto da equipe unida. Essa é a Trok por dentro.</div></div>
+        <div class="field"><div class="fl">Corpo / legenda</div><div class="fv copy">Serviço bom não vem de máquina. Vem de gente. 🤝
+
+Essa é a equipe que faz a nova Trok Car acontecer todo dia — unida, experiente e com orgulho do que entrega. Quando você deixa seu carro aqui, são essas pessoas que assumem a responsabilidade por ele.
+
+Família e qualidade: é assim que a gente trabalha.</div></div>
+        <div class="field cta"><div class="fl">CTA</div><div class="fv ctav">Venha ser atendido por quem faz com cuidado. Agende no WhatsApp.</div></div>
+        <div class="legenda"><b>Técnicas:</b> contraste (máquina x gente) · conexão emocional · reforço dos pilares de marca.</div>
+      </div>
+    </div>
+
+    <div class="growth">
+      <div class="gl">Nota de execução</div>
+      <p>Os trechos entre <b>[colchetes]</b> — data e hora da reinauguração, nome do mecânico, brinde de inauguração — dependem de informação sua. Me passa esses dados que eu fecho as versões finais. E lembre: como o método ensina, vale <b>testar variações de headline</b>. Se quiser, eu escrevo 2 ou 3 alternativas de título para os cards mais importantes (C1, C3 e C5) para você rodar no ADS e deixar o dado escolher.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fm">Plano de conteúdo · Mês 1 · Fundação · Calendário + Roteiros & Copy</div>
+    <div class="fbrand">TROK CAR <span>BRASIL</span></div>
+    <div class="fm">Othon Publicidade</div>
+  </div>
+</footer>
+
+</body>
+</html>
